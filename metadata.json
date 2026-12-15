@@ -1,0 +1,8 @@
+{
+  "name": "La matemateca · Inecuaciones",
+  "description": "Actividad matemática interactiva sobre inecuaciones de primer y segundo grado, fracciones algebraicas, sistemas y problemas aplicados.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

@@ -1,0 +1,56 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@layer base {
+  :root {
+    --theme-rgb: 28, 43, 140;
+    --theme-primary: #1c2b8c;
+    --theme-primary-hover: #15216e;
+    --theme-accent-dark: #748bff;
+    color-scheme: light;
+  }
+
+  .dark {
+    color-scheme: dark;
+  }
+
+  body {
+    font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+    background-color: #faf7f2;
+    color: #1c1917;
+  }
+
+  .dark body {
+    background-color: #0e1117;
+    color: #f3f0ea;
+  }
+}
+
+.font-brand {
+  font-family: 'Gatore', 'Gabarito', sans-serif;
+}
+
+.font-display {
+  font-family: 'Fraunces', Georgia, serif;
+}
+
+.font-mono-math {
+  font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Custom subtle range slider styling */
+input[type="range"].math-slider {
+  accent-color: #1c2b8c;
+}
+
+.dark input[type="range"].math-slider {
+  accent-color: #7c92ff;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
