@@ -568,11 +568,11 @@ function QuadraticLab() {
             </span>
           ) : Math.abs(sol.discriminant) < 1e-6 && a !== 0 ? (
             <span>
-              Con <span className="font-mono-math font-semibold">Δ = 0</span> aparece una raíz doble: el factor cuadrado <span className="font-mono-math">(x − r)²</span> es siempre positivo salvo en el punto de tangencia donde vale 0.
+              Con <span className="font-mono-math font-semibold">Δ = 0</span> aparece una raíz doble: la expresión mantiene el signo de <span className="font-mono-math">a</span> ({a > 0 ? '+' : '−'}) a ambos lados y solo vale 0 en el vértice.
             </span>
           ) : (
             <span>
-              Observa cómo la tabla multiplica el signo de cada factor lineal en cada intervalo; donde coincide con <span className="font-mono-math font-semibold">{op} 0</span> se marca con ✓.
+              Las dos raíces dividen la recta real en tres tramos; evalúa un valor de prueba en cada intervalo para ver el signo de la expresión y elegir los tramos marcados con ✓.
             </span>
           )}
         </div>

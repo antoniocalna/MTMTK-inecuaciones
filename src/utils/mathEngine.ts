@@ -914,13 +914,7 @@ export function formatIntervalsLatex(pieces: IntervalPiece[]): string {
     .join(' ∪ ');
 }
 
-function formatRootFactor(r: number): string {
-  if (Math.abs(r) < EPS) return 'x';
-  if (r > 0) return `x - ${formatNumberLatex(r)}`;
-  return `x + ${formatNumberLatex(Math.abs(r))}`;
-}
-
-/** Build live SignTableData for ax^2 + bx + c (op) 0 */
+/** Build live SignTableData for ax^2 + bx + c (op) 0 without factoring into linear rows */
 export function buildQuadraticSignTable(
   a: number,
   b: number,
@@ -932,7 +926,6 @@ export function buildQuadraticSignTable(
   const exprLabel = formatQuadExpr(a, b, c);
 
   if (Math.abs(a) < EPS) {
-    // Degenerate linear case
     const zero = Math.abs(b) > EPS ? -c / b : null;
     if (zero === null) {
       const sign: '+' | '-' | '0' = Math.abs(c) < EPS ? '0' : c > 0 ? '+' : '-';
@@ -975,53 +968,26 @@ export function buildQuadraticSignTable(
     const rStr = formatNumberLatex(r);
     const sign: '+' | '-' = a > 0 ? '+' : '-';
     const holdsSide = evalOp(a, op, 0);
-    const rows: SignTableRow[] = [];
-    if (a < 0) {
-      rows.push({ label: `${formatDecimalShort(a)}`, signs: ['-', '-'], pointMarks: ['-'] });
-    }
-    rows.push({
-      label: `(${formatRootFactor(r)})²`,
-      signs: ['+', '+'],
-      pointMarks: ['0'],
-    });
-    rows.push({
-      label: exprLabel,
-      signs: [sign, sign],
-      pointMarks: ['0'],
-      isResult: true,
-    });
     return {
       points: [{ value: rStr, kind: 'zero', included: inclusive }],
       intervals: [`(-∞, ${rStr})`, `(${rStr}, +∞)`],
-      rows,
+      rows: [
+        {
+          label: exprLabel,
+          signs: [sign, sign],
+          pointMarks: ['0'],
+          isResult: true,
+        },
+      ],
       validIntervals: holdsSide ? [0, 1] : [],
     };
   }
 
-  // Case 3: Two distinct real roots r1 < r2
+  // Case 3: Two distinct real roots r1 < r2 (direct sign of ax^2 + bx + c without factoring)
   const [r1, r2] = sol.roots;
   const r1Str = formatNumberLatex(r1);
   const r2Str = formatNumberLatex(r2);
   const samples = [r1 - 1, (r1 + r2) / 2, r2 + 1];
-
-  const rows: SignTableRow[] = [];
-  if (a < 0) {
-    rows.push({
-      label: `${formatDecimalShort(a)}`,
-      signs: ['-', '-', '-'],
-      pointMarks: ['-', '-'],
-    });
-  }
-  rows.push({
-    label: formatRootFactor(r1),
-    signs: ['-', '+', '+'],
-    pointMarks: ['0', '+'],
-  });
-  rows.push({
-    label: formatRootFactor(r2),
-    signs: ['-', '-', '+'],
-    pointMarks: ['-', '0'],
-  });
 
   const prodSigns = samples.map((x) => (a * x * x + b * x + c > 0 ? '+' : '-')) as ('+' | '-')[];
   const validIntervals: number[] = [];
@@ -1029,12 +995,14 @@ export function buildQuadraticSignTable(
     if (evalOp(a * x * x + b * x + c, op, 0)) validIntervals.push(idx);
   });
 
-  rows.push({
-    label: exprLabel,
-    signs: prodSigns,
-    pointMarks: ['0', '0'],
-    isResult: true,
-  });
+  const rows: SignTableRow[] = [
+    {
+      label: exprLabel,
+      signs: prodSigns,
+      pointMarks: ['0', '0'],
+      isResult: true,
+    },
+  ];
 
   return {
     points: [

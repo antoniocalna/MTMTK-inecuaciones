@@ -81,16 +81,16 @@ export const TOPICS_THEORY: Record<TopicId, TopicTheory> = {
     id: 'segundo-grado',
     shortLabel: '2.º grado',
     title: 'Inecuaciones de segundo grado',
-    subtitle: 'Estudio del signo de ax² + bx + c ⋚ 0 mediante factorización, tabla de signos y parábola.',
+    subtitle: 'Estudio del signo de ax² + bx + c ⋚ 0 mediante sus raíces en la recta real, tabla de signos y parábola.',
     overview:
-      'Para resolver una inecuación cuadrática, agrupamos todos los términos en un miembro dejando 0 en el otro. Las raíces reales de ax² + bx + c = 0 dividen la recta real en intervalos donde analizamos el signo de cada factor mediante una tabla de signos.',
-    keyRuleTitle: 'Tabla de signos por factores',
+      'Para resolver una inecuación cuadrática, agrupamos todos los términos en un miembro dejando 0 en el otro. Las raíces reales de ax² + bx + c = 0 dividen la recta real en intervalos donde estudiamos directamente el signo del polinomio mediante una tabla de signos.',
+    keyRuleTitle: 'Recta real y tabla de signos directa',
     keyRuleBody:
-      'Factoriza el polinomio como a(x - x₁)(x - x₂). Coloca las raíces ordenadas en la tabla, determina el signo de cada factor en cada intervalo y aplica la regla de los signos para obtener el signo total de la expresión.',
+      'Resuelve la ecuación ax² + bx + c = 0 sin necesidad de factorizar. Representa las raíces en la recta real para delimitar los intervalos y evalúa un valor de prueba en cada tramo para hallar el signo (+ o −) de la expresión cuadrática.',
     methodSteps: [
       'Pasa todos los términos al primer miembro para obtener ax² + bx + c ⋚ 0.',
-      'Resuelve la ecuación ax² + bx + c = 0 para hallar las raíces reales y factorizar.',
-      'Construye la tabla de signos con los intervalos definidos por las raíces.',
+      'Resuelve la ecuación ax² + bx + c = 0 para hallar las raíces reales.',
+      'Coloca las raíces en la recta real y construye la tabla de signos evaluando un valor de prueba en cada intervalo.',
       'Selecciona los intervalos que cumplen la desigualdad, cerrando las raíces solo si el signo es ≤ o ≥.',
     ],
     examples: [
@@ -100,12 +100,12 @@ export const TOPICS_THEORY: Record<TopicId, TopicTheory> = {
         statement: 'Resuelve:  x² - 2x - 8 > 0',
         steps: [
           {
-            label: 'Hallar las raíces y factorizar',
-            math: 'x = \\frac{2 ± \\sqrt{4 + 32}}{2} = \\frac{2 ± 6}{2}  ⇒  (x + 2)(x - 4) > 0',
+            label: 'Resolver la ecuación asociada x² - 2x - 8 = 0',
+            math: 'x = \\frac{2 ± \\sqrt{4 + 32}}{2} = \\frac{2 ± 6}{2}  ⇒  x₁ = -2,  x₂ = 4',
           },
           {
-            label: 'Construir la tabla de signos en torno a x = -2 y x = 4',
-            math: 'Producto positivo en (-∞, -2) y (4, +∞)',
+            label: 'Situar x = -2 y x = 4 en la recta real y evaluar el signo en cada tramo',
+            math: 'x = -3 ⇒ (+7 > 0)  |  x = 0 ⇒ (-8 < 0)  |  x = 5 ⇒ (+7 > 0)',
           },
           {
             label: 'Elegir los tramos estrictamente positivos',
@@ -119,8 +119,6 @@ export const TOPICS_THEORY: Record<TopicId, TopicTheory> = {
           ],
           intervals: ['(-∞, -2)', '(-2, 4)', '(4, +∞)'],
           rows: [
-            { label: 'x + 2', signs: ['-', '+', '+'], pointMarks: ['0', '+'] },
-            { label: 'x - 4', signs: ['-', '-', '+'], pointMarks: ['-', '0'] },
             { label: 'x² - 2x - 8', signs: ['+', '-', '+'], pointMarks: ['0', '0'], isResult: true },
           ],
           validIntervals: [0, 2],
@@ -137,15 +135,15 @@ export const TOPICS_THEORY: Record<TopicId, TopicTheory> = {
         statement: 'Resuelve:  -x² + 4x - 3 ≥ 0',
         steps: [
           {
-            label: 'Multiplicar por -1 (invierte el sentido de ≥ a ≤)',
-            math: 'x² - 4x + 3 ≤ 0',
+            label: 'Resolver la ecuación asociada -x² + 4x - 3 = 0',
+            math: 'x = \\frac{-4 ± \\sqrt{16 - 12}}{-2} = \\frac{-4 ± 2}{-2}  ⇒  x₁ = 1,  x₂ = 3',
           },
           {
-            label: 'Factorizar y hallar raíces',
-            math: '(x - 1)(x - 3) ≤ 0  ⇒  x₁ = 1, x₂ = 3',
+            label: 'Evaluar el signo de -x² + 4x - 3 en cada tramo de la recta real',
+            math: 'x = 0 ⇒ (-3 < 0)  |  x = 2 ⇒ (+1 > 0)  |  x = 4 ⇒ (-3 < 0)',
           },
           {
-            label: 'Leer el intervalo negativo o nulo en la tabla',
+            label: 'Leer el intervalo positivo o nulo en la tabla',
             math: 'S = [1, 3]',
           },
         ],
@@ -156,9 +154,7 @@ export const TOPICS_THEORY: Record<TopicId, TopicTheory> = {
           ],
           intervals: ['(-∞, 1)', '(1, 3)', '(3, +∞)'],
           rows: [
-            { label: 'x - 1', signs: ['-', '+', '+'], pointMarks: ['0', '+'] },
-            { label: 'x - 3', signs: ['-', '-', '+'], pointMarks: ['-', '0'] },
-            { label: '(x - 1)(x - 3)', signs: ['+', '-', '+'], pointMarks: ['0', '0'], isResult: true },
+            { label: '-x² + 4x - 3', signs: ['-', '+', '-'], pointMarks: ['0', '0'], isResult: true },
           ],
           validIntervals: [1],
         },
@@ -180,9 +176,9 @@ export const TOPICS_THEORY: Record<TopicId, TopicTheory> = {
       'Las raíces del numerador anulan la fracción (se incluyen solo si el signo es ≤ o ≥). En cambio, las raíces del denominador (polos) hacen imposible la división (∄) y siempre quedan abiertas con paréntesis ( ).',
     methodSteps: [
       'Traslada todos los términos al primer miembro dejando 0 a la derecha.',
-      'Reduce a común denominador y factoriza numerador y denominador.',
-      'Halla los ceros del numerador (0) y los polos del denominador (∄).',
-      'Construye la tabla de signos y elige los intervalos válidos, dejando siempre abiertos los polos.',
+      'Reduce a común denominador hasta obtener una única fracción algebraica.',
+      'Resuelve numerador = 0 (ceros) y denominador = 0 (polos) y represéntalos en la recta real.',
+      'Construye la tabla de signos (numerador, denominador y fracción) y elige los intervalos válidos, dejando siempre abiertos los polos.',
     ],
     examples: [
       {
@@ -191,12 +187,12 @@ export const TOPICS_THEORY: Record<TopicId, TopicTheory> = {
         statement: 'Resuelve:  \\frac{x² - x - 2}{x - 1} ≤ 0',
         steps: [
           {
-            label: 'Factorizar el numerador e identificar puntos críticos',
-            math: '\\frac{(x + 1)(x - 2)}{x - 1} ≤ 0  ⇒  ceros: -1, 2  |  polo: 1',
+            label: 'Hallar las raíces del numerador y del denominador',
+            math: 'x² - x - 2 = 0 ⇒ x = -1, x = 2 (ceros)  |  x - 1 = 0 ⇒ x = 1 (polo)',
           },
           {
-            label: 'Elaborar la tabla de signos',
-            math: 'Negativa en (-∞, -1) y (1, 2); cero en -1 y 2; no existe en 1',
+            label: 'Representar -1, 1 y 2 en la recta real y estudiar el signo de numerador, denominador y fracción',
+            math: 'Negativa en (-∞, -1) y (1, 2); vale 0 en -1 y 2; no existe en 1',
           },
           {
             label: 'Escribir la solución dejando abierto el polo x = 1',
@@ -211,9 +207,8 @@ export const TOPICS_THEORY: Record<TopicId, TopicTheory> = {
           ],
           intervals: ['(-∞, -1)', '(-1, 1)', '(1, 2)', '(2, +∞)'],
           rows: [
-            { label: 'x + 1', signs: ['-', '+', '+', '+'], pointMarks: ['0', '+', '+'] },
+            { label: 'x² - x - 2', signs: ['+', '-', '-', '+'], pointMarks: ['0', '-', '0'] },
             { label: 'x - 1', signs: ['-', '-', '+', '+'], pointMarks: ['-', '0', '+'] },
-            { label: 'x - 2', signs: ['-', '-', '-', '+'], pointMarks: ['-', '-', '0'] },
             {
               label: '\\frac{x² - x - 2}{x - 1}',
               signs: ['-', '+', '-', '+'],
@@ -240,11 +235,11 @@ export const TOPICS_THEORY: Record<TopicId, TopicTheory> = {
             math: '\\frac{(x - 2)(x + 2) - (x - 2)(x - 1)}{(x - 1)(x + 2)} ≤ 0',
           },
           {
-            label: 'Sacar factor común (x - 2) y simplificar',
-            math: '\\frac{(x - 2)[(x + 2) - (x - 1)]}{(x - 1)(x + 2)} = \\frac{3(x - 2)}{(x - 1)(x + 2)} ≤ 0',
+            label: 'Operar numerador y denominador y hallar los puntos críticos',
+            math: '\\frac{3x - 6}{x² + x - 2} ≤ 0  ⇒  cero: x = 2  |  polos: x = -2, x = 1',
           },
           {
-            label: 'Estudiar la tabla de signos (polos -2 y 1; cero 2)',
+            label: 'Estudiar la tabla de signos (numerador, denominador y fracción)',
             math: 'S = (-∞, -2) ∪ (1, 2]',
           },
         ],
@@ -256,11 +251,10 @@ export const TOPICS_THEORY: Record<TopicId, TopicTheory> = {
           ],
           intervals: ['(-∞, -2)', '(-2, 1)', '(1, 2)', '(2, +∞)'],
           rows: [
-            { label: '3(x - 2)', signs: ['-', '-', '-', '+'], pointMarks: ['-', '-', '0'] },
-            { label: 'x + 2', signs: ['-', '+', '+', '+'], pointMarks: ['0', '+', '+'] },
-            { label: 'x - 1', signs: ['-', '-', '+', '+'], pointMarks: ['-', '0', '+'] },
+            { label: '3x - 6', signs: ['-', '-', '-', '+'], pointMarks: ['-', '-', '0'] },
+            { label: 'x² + x - 2', signs: ['+', '-', '+', '+'], pointMarks: ['0', '0', '+'] },
             {
-              label: '\\frac{3(x - 2)}{(x - 1)(x + 2)}',
+              label: '\\frac{3x - 6}{x² + x - 2}',
               signs: ['-', '+', '-', '+'],
               pointMarks: ['∄', '∄', '0'],
               isResult: true,
@@ -291,7 +285,7 @@ export const TOPICS_THEORY: Record<TopicId, TopicTheory> = {
     methodSteps: [
       'Identifica la restricción: radicando ≥ 0 (raíz), radicando > 0 (raíz en denominador) o argumento > 0 (logaritmo).',
       'Si hay sumas o restas dentro, opera hasta obtener una sola fracción comparada con cero.',
-      'Factoriza numerador y denominador y construye la tabla de signos.',
+      'Halla los ceros del numerador y los polos del denominador y construye la tabla de signos (numerador, denominador y fracción).',
       'Recoge los intervalos válidos respetando siempre que los polos van abiertos.',
     ],
     examples: [
@@ -345,8 +339,8 @@ export const TOPICS_THEORY: Record<TopicId, TopicTheory> = {
             math: '1 - \\frac{3}{x² - 1} > 0  ⇒  \\frac{x² - 1 - 3}{x² - 1} > 0',
           },
           {
-            label: 'Factorizar numerador y denominador',
-            math: '\\frac{x² - 4}{x² - 1} = \\frac{(x - 2)(x + 2)}{(x - 1)(x + 1)} > 0',
+            label: 'Simplificar y hallar las raíces del numerador y del denominador',
+            math: '\\frac{x² - 4}{x² - 1} > 0  ⇒  ceros: x = ±2  |  polos: x = ±1',
           },
           {
             label: 'Construir la tabla de signos con -2, -1, 1 y 2 (todos abiertos)',
@@ -626,16 +620,16 @@ export const EXERCISES: Exercise[] = [
     id: 'quad-b1',
     topic: 'segundo-grado',
     difficulty: 'basico',
-    prompt: 'Resuelve la inecuación cuadrática incompleta usando su tabla de signos:',
+    prompt: 'Resuelve la inecuación cuadrática incompleta usando la recta real y la tabla de signos:',
     expression: 'x² - 9 ≤ 0',
     answerType: 'interval',
     expectedIntervals: [{ left: -3, right: 3, leftClosed: true, rightClosed: true }],
     expectedDisplay: '[-3, 3]',
     placeholder: 'Ej: [-3, 3]',
-    hint: 'Factoriza (x + 3)(x - 3) ≤ 0 y estudia el signo en (-∞, -3), (-3, 3) y (3, +∞).',
+    hint: 'Resuelve x² - 9 = 0 para obtener x = -3 y x = 3, y estudia el signo en (-∞, -3), (-3, 3) y (3, +∞).',
     resolutionSteps: [
-      { label: 'Factorizamos como diferencia de cuadrados', math: '(x + 3)(x - 3) ≤ 0  ⇒  x₁ = -3, x₂ = 3' },
-      { label: 'Consultamos el signo en la tabla', math: 'Negativa en (-3, 3) y nula en -3 y 3' },
+      { label: 'Resolvemos la ecuación asociada', math: 'x² - 9 = 0  ⇒  x² = 9  ⇒  x₁ = -3,  x₂ = 3' },
+      { label: 'Evaluamos el signo en cada tramo de la recta real', math: 'Negativa en (-3, 3) y nula en -3 y 3' },
       { label: 'Intervalo cerrado solución', math: 'S = [-3, 3]' },
     ],
     signTable: {
@@ -645,8 +639,6 @@ export const EXERCISES: Exercise[] = [
       ],
       intervals: ['(-∞, -3)', '(-3, 3)', '(3, +∞)'],
       rows: [
-        { label: 'x + 3', signs: ['-', '+', '+'], pointMarks: ['0', '+'] },
-        { label: 'x - 3', signs: ['-', '-', '+'], pointMarks: ['-', '0'] },
         { label: 'x² - 9', signs: ['+', '-', '+'], pointMarks: ['0', '0'], isResult: true },
       ],
       validIntervals: [1],
@@ -657,7 +649,7 @@ export const EXERCISES: Exercise[] = [
     id: 'quad-b2',
     topic: 'segundo-grado',
     difficulty: 'basico',
-    prompt: 'Saca factor común para resolver la inecuación:',
+    prompt: 'Resuelve la inecuación cuadrática incompleta usando la recta real y la tabla de signos:',
     expression: 'x² - 4x > 0',
     answerType: 'interval',
     expectedIntervals: [
@@ -666,9 +658,9 @@ export const EXERCISES: Exercise[] = [
     ],
     expectedDisplay: '(-∞, 0) ∪ (4, +∞)',
     placeholder: 'Ej: (-∞, 0) ∪ (4, +∞)',
-    hint: 'Factoriza x(x - 4) > 0. Las raíces son 0 y 4; busca los intervalos positivos en la tabla.',
+    hint: 'Resuelve x² - 4x = 0 (raíces 0 y 4) y comprueba el signo en cada tramo de la tabla.',
     resolutionSteps: [
-      { label: 'Factorizamos sacando factor común x', math: 'x(x - 4) > 0  ⇒  x₁ = 0, x₂ = 4' },
+      { label: 'Resolvemos la ecuación asociada', math: 'x² - 4x = 0  ⇒  x₁ = 0,  x₂ = 4' },
       { label: 'Estudio del signo en la tabla', math: 'Positiva en los tramos exteriores (-∞, 0) y (4, +∞)' },
       { label: 'Unión de intervalos abiertos', math: 'S = (-∞, 0) ∪ (4, +∞)' },
     ],
@@ -679,9 +671,7 @@ export const EXERCISES: Exercise[] = [
       ],
       intervals: ['(-∞, 0)', '(0, 4)', '(4, +∞)'],
       rows: [
-        { label: 'x', signs: ['-', '+', '+'], pointMarks: ['0', '+'] },
-        { label: 'x - 4', signs: ['-', '-', '+'], pointMarks: ['-', '0'] },
-        { label: 'x(x - 4)', signs: ['+', '-', '+'], pointMarks: ['0', '0'], isResult: true },
+        { label: 'x² - 4x', signs: ['+', '-', '+'], pointMarks: ['0', '0'], isResult: true },
       ],
       validIntervals: [0, 2],
     },
@@ -700,10 +690,10 @@ export const EXERCISES: Exercise[] = [
     expectedIntervals: [{ left: 2, right: 3, leftClosed: false, rightClosed: false }],
     expectedDisplay: '(2, 3)',
     placeholder: 'Ej: (2, 3)',
-    hint: 'Factoriza (x - 2)(x - 3) < 0 y observa dónde el producto es negativo.',
+    hint: 'Resuelve x² - 5x + 6 = 0 con la fórmula general (raíces 2 y 3) y evalúa el signo en cada intervalo.',
     resolutionSteps: [
-      { label: 'Calculamos las raíces', math: 'x² - 5x + 6 = (x - 2)(x - 3) = 0  ⇒  x₁ = 2, x₂ = 3' },
-      { label: 'Estudiamos el signo por factores', math: 'Negativa estrictamente en (2, 3)' },
+      { label: 'Calculamos las raíces con la fórmula general', math: 'x = \\frac{5 ± \\sqrt{25 - 24}}{2}  ⇒  x₁ = 2,  x₂ = 3' },
+      { label: 'Estudiamos el signo de x² - 5x + 6 en la recta real', math: 'Negativa estrictamente en (2, 3)' },
       { label: 'Intervalo abierto', math: 'S = (2, 3)' },
     ],
     signTable: {
@@ -713,8 +703,6 @@ export const EXERCISES: Exercise[] = [
       ],
       intervals: ['(-∞, 2)', '(2, 3)', '(3, +∞)'],
       rows: [
-        { label: 'x - 2', signs: ['-', '+', '+'], pointMarks: ['0', '+'] },
-        { label: 'x - 3', signs: ['-', '-', '+'], pointMarks: ['-', '0'] },
         { label: 'x² - 5x + 6', signs: ['+', '-', '+'], pointMarks: ['0', '0'], isResult: true },
       ],
       validIntervals: [1],
@@ -731,10 +719,10 @@ export const EXERCISES: Exercise[] = [
     expectedIntervals: [{ left: -2, right: 4, leftClosed: true, rightClosed: true }],
     expectedDisplay: '[-2, 4]',
     placeholder: 'Ej: [-2, 4]',
-    hint: 'Multiplica todo por -1 para obtener x² - 2x - 8 ≤ 0 o incluye el factor (-1) en la tabla.',
+    hint: 'Resuelve -x² + 2x + 8 = 0 para hallar las raíces (-2 y 4) y evalúa un punto de cada tramo en la tabla.',
     resolutionSteps: [
-      { label: 'Multiplicamos por -1 (invierte ≥ a ≤)', math: 'x² - 2x - 8 ≤ 0' },
-      { label: 'Factorizamos', math: '(x + 2)(x - 4) ≤ 0  ⇒  x₁ = -2, x₂ = 4' },
+      { label: 'Resolvemos la ecuación -x² + 2x + 8 = 0', math: 'x = \\frac{-2 ± \\sqrt{4 + 32}}{-2}  ⇒  x₁ = -2,  x₂ = 4' },
+      { label: 'Evaluamos el signo de -x² + 2x + 8 en cada intervalo', math: 'Positiva en (-2, 4) y nula en -2 y 4' },
       { label: 'Tramo interior cerrado', math: 'S = [-2, 4]' },
     ],
     signTable: {
@@ -744,9 +732,6 @@ export const EXERCISES: Exercise[] = [
       ],
       intervals: ['(-∞, -2)', '(-2, 4)', '(4, +∞)'],
       rows: [
-        { label: '-1', signs: ['-', '-', '-'], pointMarks: ['-', '-'] },
-        { label: 'x + 2', signs: ['-', '+', '+'], pointMarks: ['0', '+'] },
-        { label: 'x - 4', signs: ['-', '-', '+'], pointMarks: ['-', '0'] },
         { label: '-x² + 2x + 8', signs: ['-', '+', '-'], pointMarks: ['0', '0'], isResult: true },
       ],
       validIntervals: [1],
@@ -769,7 +754,7 @@ export const EXERCISES: Exercise[] = [
     hint: 'Aplica la fórmula cuadrática: Δ = (-3)² - 4(2)(-2) = 25, así √Δ = 5.',
     resolutionSteps: [
       { label: 'Hallamos las raíces con la fórmula', math: 'x = \\frac{3 ± \\sqrt{25}}{4}  ⇒  x₁ = -\\frac{1}{2},  x₂ = 2' },
-      { label: 'Factorizamos y elaboramos la tabla de signos', math: '(2x + 1)(x - 2) > 0' },
+      { label: 'Situamos las raíces en la recta real y estudiamos el signo', math: 'Positiva en (-∞, -\\frac{1}{2}) y en (2, +∞)' },
       { label: 'Conjunto solución', math: 'S = (-∞, -\\frac{1}{2}) ∪ (2, +∞)' },
     ],
     signTable: {
@@ -779,8 +764,6 @@ export const EXERCISES: Exercise[] = [
       ],
       intervals: ['(-∞, -\\frac{1}{2})', '(-\\frac{1}{2}, 2)', '(2, +∞)'],
       rows: [
-        { label: '2x + 1', signs: ['-', '+', '+'], pointMarks: ['0', '+'] },
-        { label: 'x - 2', signs: ['-', '-', '+'], pointMarks: ['-', '0'] },
         { label: '2x² - 3x - 2', signs: ['+', '-', '+'], pointMarks: ['0', '0'], isResult: true },
       ],
       validIntervals: [0, 2],
@@ -794,23 +777,23 @@ export const EXERCISES: Exercise[] = [
     id: 'quad-a2',
     topic: 'segundo-grado',
     difficulty: 'avanzado',
-    prompt: 'Analiza este cuadrado perfecto (si la solución es un único número, escríbelo como {a} o x = a):',
+    prompt: 'Analiza este caso con raíz doble (si la solución es un único número, escríbelo como {a} o x = a):',
     expression: 'x² - 6x + 9 ≤ 0',
     answerType: 'interval',
     expectedIntervals: [{ left: 3, right: 3, leftClosed: true, rightClosed: true }],
     expectedDisplay: '{3}',
     placeholder: 'Ej: {3} o x = 3',
-    hint: 'Observa que x² - 6x + 9 = (x - 3)². Un cuadrado nunca es negativo, ¿cuándo puede ser 0?',
+    hint: 'Resuelve x² - 6x + 9 = 0: el discriminante es Δ = 0 (raíz doble x = 3). Comprueba el signo a ambos lados de 3.',
     resolutionSteps: [
-      { label: 'Reconocemos la identidad notable', math: '(x - 3)² ≤ 0' },
-      { label: 'Analizamos la tabla de signos', math: '(x - 3)² > 0 para todo x ≠ 3 y vale 0 en x = 3' },
+      { label: 'Resolvemos la ecuación asociada', math: 'x = \\frac{6 ± \\sqrt{36 - 36}}{2} = 3  (raíz doble)' },
+      { label: 'Analizamos la tabla de signos en torno a x = 3', math: 'x² - 6x + 9 > 0 para todo x ≠ 3 y vale 0 en x = 3' },
       { label: 'Solución puntual', math: 'S = {3}' },
     ],
     signTable: {
       points: [{ value: '3', kind: 'zero', included: true }],
       intervals: ['(-∞, 3)', '(3, +∞)'],
       rows: [
-        { label: '(x - 3)²', signs: ['+', '+'], pointMarks: ['0'], isResult: true },
+        { label: 'x² - 6x + 9', signs: ['+', '+'], pointMarks: ['0'], isResult: true },
       ],
       validIntervals: [],
     },
@@ -863,10 +846,10 @@ export const EXERCISES: Exercise[] = [
     expectedDisplay: '(-∞, -2) ∪ (2, +∞)',
     excludedPoles: [-2, 2],
     placeholder: 'Ej: (-∞, -2) ∪ (2, +∞)',
-    hint: 'Factoriza 4 - x² = (2 - x)(2 + x). Aunque el signo es ≤, el numerador 2 nunca se hace 0 y -2, 2 son polos abiertos.',
+    hint: 'Resuelve 4 - x² = 0 para hallar los polos x = -2 y x = 2. Aunque el signo es ≤, el numerador 2 nunca se hace 0 y los polos siempre van abiertos.',
     resolutionSteps: [
-      { label: 'Factorizamos el denominador', math: '\\frac{2}{(2 + x)(2 - x)} ≤ 0  ⇒  polos: x = -2, x = 2' },
-      { label: 'Estudio del signo', math: 'Negativa en (-∞, -2) y (2, +∞); nunca vale 0' },
+      { label: 'Hallamos los polos del denominador', math: '4 - x² = 0  ⇒  x = -2,  x = 2 (polos excluidos)' },
+      { label: 'Estudio del signo de numerador, denominador y fracción', math: 'Negativa en (-∞, -2) y (2, +∞); nunca vale 0' },
       { label: 'Solución (polos abiertos)', math: 'S = (-∞, -2) ∪ (2, +∞)' },
     ],
     signTable: {
@@ -1007,10 +990,10 @@ export const EXERCISES: Exercise[] = [
     expectedDisplay: '(-2, -1) ∪ (-1, +∞)',
     excludedPoles: [-2],
     placeholder: 'Ej: (-2, -1) ∪ (-1, +∞)',
-    hint: 'El numerador es (x + 1)², siempre ≥ 0, pero se anula en x = -1 y la desigualdad es estricta (> 0).',
+    hint: 'Resuelve x² + 2x + 1 = 0 (raíz doble x = -1) y x + 2 = 0 (polo x = -2). Como la desigualdad es estricta (> 0), x = -1 queda excluido.',
     resolutionSteps: [
-      { label: 'Factorizamos el numerador', math: '\\frac{(x + 1)²}{x + 2} > 0' },
-      { label: 'Puntos críticos', math: 'Polo: x = -2  |  Cero doble: x = -1 (excluido por ser > 0)' },
+      { label: 'Resolvemos numerador = 0 y denominador = 0', math: 'x² + 2x + 1 = 0 ⇒ x = -1 (doble)  |  x + 2 = 0 ⇒ x = -2 (polo)' },
+      { label: 'Estudiamos numerador, denominador y fracción en la tabla', math: 'x² + 2x + 1 > 0 para x ≠ -1; polo -2 y cero -1 excluidos' },
       { label: 'Solución desde la tabla de signos', math: 'S = (-2, -1) ∪ (-1, +∞)' },
     ],
     signTable: {
@@ -1020,9 +1003,9 @@ export const EXERCISES: Exercise[] = [
       ],
       intervals: ['(-∞, -2)', '(-2, -1)', '(-1, +∞)'],
       rows: [
-        { label: '(x + 1)²', signs: ['+', '+', '+'], pointMarks: ['+', '0'] },
+        { label: 'x² + 2x + 1', signs: ['+', '+', '+'], pointMarks: ['+', '0'] },
         { label: 'x + 2', signs: ['-', '+', '+'], pointMarks: ['0', '+'] },
-        { label: '\\frac{(x + 1)²}{x + 2}', signs: ['-', '+', '+'], pointMarks: ['∄', '0'], isResult: true },
+        { label: '\\frac{x² + 2x + 1}{x + 2}', signs: ['-', '+', '+'], pointMarks: ['∄', '0'], isResult: true },
       ],
       validIntervals: [1, 2],
     },
@@ -1036,7 +1019,7 @@ export const EXERCISES: Exercise[] = [
     topic: 'fracciones',
     difficulty: 'intermedio',
     subcategory: 'Lineal / cuadrática (Relación 4.a)',
-    prompt: 'Factoriza el denominador cuadrático y estudia los 4 tramos:',
+    prompt: 'Halla los puntos críticos del numerador y del denominador y estudia los 4 tramos:',
     expression: '\\frac{1 - 2x}{x² - 2x - 3} ≤ 0',
     answerType: 'interval',
     expectedIntervals: [
@@ -1046,10 +1029,10 @@ export const EXERCISES: Exercise[] = [
     expectedDisplay: '(-1, \\frac{1}{2}] ∪ (3, +∞)',
     excludedPoles: [-1, 3],
     placeholder: 'Ej: (-1, 1/2] ∪ (3, +∞)',
-    hint: 'Denominador: (x + 1)(x - 3) → polos en -1 y 3 (abiertos). Numerador: 0 en x = 1/2 (cerrado).',
+    hint: 'Denominador: x² - 2x - 3 = 0 da los polos -1 y 3 (abiertos). Numerador: 1 - 2x = 0 da x = 1/2 (cerrado).',
     resolutionSteps: [
-      { label: 'Factorizamos el denominador', math: '\\frac{1 - 2x}{(x + 1)(x - 3)} ≤ 0' },
-      { label: 'Puntos críticos ordenados', math: '-1 (polo), \\frac{1}{2} (cero incluido), 3 (polo)' },
+      { label: 'Resolvemos numerador = 0 y denominador = 0', math: '1 - 2x = 0 ⇒ x = \\frac{1}{2}  |  x² - 2x - 3 = 0 ⇒ x = -1, x = 3' },
+      { label: 'Puntos críticos ordenados en la recta real', math: '-1 (polo), \\frac{1}{2} (cero incluido), 3 (polo)' },
       { label: 'Solución desde la tabla de signos', math: 'S = (-1, \\frac{1}{2}] ∪ (3, +∞)' },
     ],
     signTable: {
@@ -1061,8 +1044,7 @@ export const EXERCISES: Exercise[] = [
       intervals: ['(-∞, -1)', '(-1, \\frac{1}{2})', '(\\frac{1}{2}, 3)', '(3, +∞)'],
       rows: [
         { label: '1 - 2x', signs: ['+', '+', '-', '-'], pointMarks: ['+', '0', '-'] },
-        { label: 'x + 1', signs: ['-', '+', '+', '+'], pointMarks: ['0', '+', '+'] },
-        { label: 'x - 3', signs: ['-', '-', '-', '+'], pointMarks: ['-', '-', '0'] },
+        { label: 'x² - 2x - 3', signs: ['+', '-', '-', '+'], pointMarks: ['0', '-', '0'] },
         {
           label: '\\frac{1 - 2x}{x² - 2x - 3}',
           signs: ['+', '-', '+', '-'],
@@ -1082,7 +1064,7 @@ export const EXERCISES: Exercise[] = [
     topic: 'fracciones',
     difficulty: 'intermedio',
     subcategory: 'Cuadrática / cuadrática (Relación 5.a)',
-    prompt: 'Factoriza numerador y denominador mediante diferencias de cuadrados:',
+    prompt: 'Halla las raíces del numerador y del denominador y estudia la tabla de signos:',
     expression: '\\frac{x² - 1}{x² - 4} ≤ 0',
     answerType: 'interval',
     expectedIntervals: [
@@ -1094,8 +1076,8 @@ export const EXERCISES: Exercise[] = [
     placeholder: 'Ej: (-2, -1] ∪ [1, 2)',
     hint: 'Ceros en -1 y 1 (cerrados); polos en -2 y 2 (abiertos). Hay 5 tramos en la tabla.',
     resolutionSteps: [
-      { label: 'Factorizamos', math: '\\frac{(x + 1)(x - 1)}{(x + 2)(x - 2)} ≤ 0' },
-      { label: 'Puntos críticos ordenados', math: '-2 (polo), -1 (cero), 1 (cero), 2 (polo)' },
+      { label: 'Resolvemos numerador = 0 y denominador = 0', math: 'x² - 1 = 0 ⇒ x = ±1 (ceros)  |  x² - 4 = 0 ⇒ x = ±2 (polos)' },
+      { label: 'Puntos críticos ordenados en la recta real', math: '-2 (polo), -1 (cero), 1 (cero), 2 (polo)' },
       { label: 'Tramos negativos y ceros del numerador', math: 'S = (-2, -1] ∪ [1, 2)' },
     ],
     signTable: {
@@ -1138,10 +1120,10 @@ export const EXERCISES: Exercise[] = [
     expectedDisplay: '[-1, 1) ∪ (1, 2]',
     excludedPoles: [1],
     placeholder: 'Ej: [-1, 1) ∪ (1, 2]',
-    hint: 'El denominador es (x - 1)², siempre positivo salvo en x = 1 (polo que parte el intervalo [-1, 2]).',
+    hint: 'Resuelve x² - x - 2 = 0 (ceros -1 y 2) y x² - 2x + 1 = 0 (polo doble x = 1 que parte el intervalo [-1, 2]).',
     resolutionSteps: [
-      { label: 'Factorizamos numerador y denominador', math: '\\frac{(x + 1)(x - 2)}{(x - 1)²} ≤ 0' },
-      { label: 'Puntos críticos', math: 'Ceros: -1 y 2 (cerrados)  |  Polo doble: x = 1 (excluido)' },
+      { label: 'Resolvemos numerador = 0 y denominador = 0', math: 'x² - x - 2 = 0 ⇒ x = -1, x = 2  |  x² - 2x + 1 = 0 ⇒ x = 1 (doble)' },
+      { label: 'Puntos críticos en la recta real', math: 'Ceros: -1 y 2 (cerrados)  |  Polo doble: x = 1 (excluido)' },
       { label: 'Solución excluyendo el polo x = 1', math: 'S = [-1, 1) ∪ (1, 2]' },
     ],
     signTable: {
@@ -1152,10 +1134,10 @@ export const EXERCISES: Exercise[] = [
       ],
       intervals: ['(-∞, -1)', '(-1, 1)', '(1, 2)', '(2, +∞)'],
       rows: [
-        { label: '(x + 1)(x - 2)', signs: ['+', '-', '-', '+'], pointMarks: ['0', '-', '0'] },
-        { label: '(x - 1)²', signs: ['+', '+', '+', '+'], pointMarks: ['+', '0', '+'] },
+        { label: 'x² - x - 2', signs: ['+', '-', '-', '+'], pointMarks: ['0', '-', '0'] },
+        { label: 'x² - 2x + 1', signs: ['+', '+', '+', '+'], pointMarks: ['+', '0', '+'] },
         {
-          label: '\\frac{x² - x - 2}{(x - 1)²}',
+          label: '\\frac{x² - x - 2}{x² - 2x + 1}',
           signs: ['+', '-', '-', '+'],
           pointMarks: ['0', '∄', '0'],
           isResult: true,
@@ -1186,7 +1168,7 @@ export const EXERCISES: Exercise[] = [
     hint: 'Operando x - 2/(x - 1) < 0 llegas a (x² - x - 2)/(x - 1) < 0.',
     resolutionSteps: [
       { label: 'Pasamos al primer miembro y operamos', math: 'x - \\frac{2}{x - 1} < 0  ⇒  \\frac{x² - x - 2}{x - 1} < 0' },
-      { label: 'Factorizamos el numerador', math: '\\frac{(x + 1)(x - 2)}{x - 1} < 0' },
+      { label: 'Hallamos las raíces del numerador y del denominador', math: 'x² - x - 2 = 0 ⇒ x = -1, x = 2  |  x - 1 = 0 ⇒ x = 1 (polo)' },
       { label: 'Tramos estrictamente negativos en la tabla', math: 'S = (-∞, -1) ∪ (1, 2)' },
     ],
     signTable: {
@@ -1197,7 +1179,7 @@ export const EXERCISES: Exercise[] = [
       ],
       intervals: ['(-∞, -1)', '(-1, 1)', '(1, 2)', '(2, +∞)'],
       rows: [
-        { label: '(x + 1)(x - 2)', signs: ['+', '-', '-', '+'], pointMarks: ['0', '-', '0'] },
+        { label: 'x² - x - 2', signs: ['+', '-', '-', '+'], pointMarks: ['0', '-', '0'] },
         { label: 'x - 1', signs: ['-', '-', '+', '+'], pointMarks: ['-', '0', '+'] },
         {
           label: '\\frac{x² - x - 2}{x - 1}',
@@ -1227,8 +1209,8 @@ export const EXERCISES: Exercise[] = [
     hint: 'Multiplica (x + 1)(x² + 1) = x³ + x² + x + 1 y réstalo al numerador; x² + 1 es siempre positivo.',
     resolutionSteps: [
       { label: 'Pasamos x + 1 restando con denominador común', math: '\\frac{(x³ + 3x + 4) - (x³ + x² + x + 1)}{x² + 1} ≥ 0' },
-      { label: 'Simplificamos y factorizamos', math: '\\frac{-x² + 2x + 3}{x² + 1} = \\frac{-(x + 1)(x - 3)}{x² + 1} ≥ 0' },
-      { label: 'Como x² + 1 > 0 siempre, queda', math: 'S = [-1, 3]' },
+      { label: 'Simplificamos y hallamos los ceros del numerador', math: '\\frac{-x² + 2x + 3}{x² + 1} ≥ 0  ⇒  ceros: x = -1, x = 3  (x² + 1 > 0)' },
+      { label: 'Leemos el intervalo positivo o nulo en la tabla', math: 'S = [-1, 3]' },
     ],
     signTable: {
       points: [
@@ -1265,10 +1247,10 @@ export const EXERCISES: Exercise[] = [
     expectedDisplay: '(-∞, -2) ∪ (2, +∞)',
     excludedPoles: [-2, 2],
     placeholder: 'Ej: (-∞, -2) ∪ (2, +∞)',
-    hint: 'El común denominador es x² - 4 = (x - 2)(x + 2). El numerador se reduce a (x + 2)², pero x = -2 sigue siendo polo.',
+    hint: 'El común denominador es x² - 4. Al simplificar queda (x² + 4x + 4)/(x² - 4) ≥ 0, pero x = -2 y x = 2 son polos excluidos.',
     resolutionSteps: [
-      { label: 'Reducimos al m.c.m. = (x - 2)(x + 2)', math: '\\frac{x² + x + 10 + (x + 5)(x - 2) - (x² - 4)}{(x - 2)(x + 2)} ≥ 0' },
-      { label: 'Simplificamos el numerador', math: '\\frac{x² + 4x + 4}{(x - 2)(x + 2)} = \\frac{(x + 2)²}{(x - 2)(x + 2)} ≥ 0' },
+      { label: 'Reducimos a común denominador x² - 4', math: '\\frac{x² + x + 10 + (x + 5)(x - 2) - (x² - 4)}{x² - 4} ≥ 0' },
+      { label: 'Simplificamos el numerador y hallamos ceros y polos', math: '\\frac{x² + 4x + 4}{x² - 4} ≥ 0  ⇒  cero: x = -2 (doble)  |  polos: x = -2, x = 2' },
       { label: 'Tabla de signos (ambos -2 y 2 son polos abiertos)', math: 'S = (-∞, -2) ∪ (2, +∞)' },
     ],
     signTable: {
@@ -1278,10 +1260,10 @@ export const EXERCISES: Exercise[] = [
       ],
       intervals: ['(-∞, -2)', '(-2, 2)', '(2, +∞)'],
       rows: [
-        { label: '(x + 2)²', signs: ['+', '+', '+'], pointMarks: ['0', '+'] },
+        { label: 'x² + 4x + 4', signs: ['+', '+', '+'], pointMarks: ['0', '+'] },
         { label: 'x² - 4', signs: ['+', '-', '+'], pointMarks: ['0', '0'] },
         {
-          label: '\\frac{(x + 2)²}{x² - 4}',
+          label: '\\frac{x² + 4x + 4}{x² - 4}',
           signs: ['+', '-', '+'],
           pointMarks: ['∄', '∄'],
           isResult: true,
@@ -1465,7 +1447,7 @@ export const EXERCISES: Exercise[] = [
     hint: 'Opera el radicando 1 - 3/(x² - 1) > 0 hasta obtener (x² - 4)/(x² - 1) > 0.',
     resolutionSteps: [
       { label: 'Imponemos radicando > 0 y operamos', math: '1 - \\frac{3}{x² - 1} > 0  ⇒  \\frac{x² - 4}{x² - 1} > 0' },
-      { label: 'Factorizamos', math: '\\frac{(x + 2)(x - 2)}{(x + 1)(x - 1)} > 0' },
+      { label: 'Hallamos las raíces del numerador y del denominador', math: 'x² - 4 = 0 ⇒ x = ±2  |  x² - 1 = 0 ⇒ x = ±1 (todos abiertos)' },
       { label: 'Leemos los 3 tramos positivos en la tabla', math: 'Dom = (-∞, -2) ∪ (-1, 1) ∪ (2, +∞)' },
     ],
     signTable: {
@@ -1508,11 +1490,11 @@ export const EXERCISES: Exercise[] = [
     ],
     expectedDisplay: '(-∞, -3) ∪ (1, +∞)',
     placeholder: 'Ej: (-∞, -3) ∪ (1, +∞)',
-    hint: 'El denominador x² + 3 es siempre positivo; factoriza x² + 2x - 3 = (x + 3)(x - 1) > 0.',
+    hint: 'El denominador x² + 3 es siempre positivo; resuelve x² + 2x - 3 = 0 (raíces -3 y 1) y estudia el signo en la tabla.',
     resolutionSteps: [
       { label: 'Condición de argumento positivo', math: '\\frac{x² + 2x - 3}{x² + 3} > 0' },
-      { label: 'Factorizamos el numerador', math: '\\frac{(x + 3)(x - 1)}{x² + 3} > 0  (x² + 3 > 0 siempre)' },
-      { label: 'Intervalos positivos abiertos', math: 'Dom = (-∞, -3) ∪ (1, +∞)' },
+      { label: 'Hallamos los ceros del numerador (x² + 3 > 0 siempre)', math: 'x² + 2x - 3 = 0  ⇒  x = -3,  x = 1 (sin polos reales)' },
+      { label: 'Intervalos positivos abiertos en la tabla', math: 'Dom = (-∞, -3) ∪ (1, +∞)' },
     ],
     signTable: {
       points: [
@@ -1521,8 +1503,7 @@ export const EXERCISES: Exercise[] = [
       ],
       intervals: ['(-∞, -3)', '(-3, 1)', '(1, +∞)'],
       rows: [
-        { label: 'x + 3', signs: ['-', '+', '+'], pointMarks: ['0', '+'] },
-        { label: 'x - 1', signs: ['-', '-', '+'], pointMarks: ['-', '0'] },
+        { label: 'x² + 2x - 3', signs: ['+', '-', '+'], pointMarks: ['0', '0'] },
         { label: 'x² + 3', signs: ['+', '+', '+'], pointMarks: ['+', '+'] },
         {
           label: '\\frac{x² + 2x - 3}{x² + 3}',
@@ -1794,8 +1775,8 @@ export const EXERCISES: Exercise[] = [
     placeholder: 'Base en metros',
     hint: 'Plantea el sistema cuadrático x(x - 3) < 28 y x(x - 2) > 15 con x > 3.',
     resolutionSteps: [
-      { label: 'Primera superficie < 28 m²', math: 'x(x - 3) < 28  ⇒  (x - 7)(x + 4) < 0  ⇒  x < 7 (con x > 3)' },
-      { label: 'Segunda superficie > 15 m²', math: 'x(x - 2) > 15  ⇒  (x - 5)(x + 3) > 0  ⇒  x > 5' },
+      { label: 'Primera superficie < 28 m²', math: 'x² - 3x - 28 < 0  ⇒  raíces -4 y 7  ⇒  x < 7 (con x > 3)' },
+      { label: 'Segunda superficie > 15 m²', math: 'x² - 2x - 15 > 0  ⇒  raíces -3 y 5  ⇒  x > 5' },
       { label: 'Intersección entera', math: '5 < x < 7  ⇒  Base = 6 m' },
     ],
     visualIntervals: [{ left: 5, right: 7, leftClosed: false, rightClosed: false }],
@@ -1818,8 +1799,8 @@ export const EXERCISES: Exercise[] = [
     expectedDisplay: '-13, -12, -11 y 12',
     hint: 'Resuelve n(n - 1) > 110 y n(n + 1) < 182; ¡recuerda que los enteros pueden ser negativos!',
     resolutionSteps: [
-      { label: 'Producto por el anterior > 110', math: 'n² - n - 110 > 0  ⇒  (n - 11)(n + 10) > 0  ⇒  n ≤ -11 o n ≥ 12' },
-      { label: 'Producto por el siguiente < 182', math: 'n² + n - 182 < 0  ⇒  (n + 14)(n - 13) < 0  ⇒  -13 ≤ n ≤ 12' },
+      { label: 'Producto por el anterior > 110', math: 'n² - n - 110 > 0  ⇒  raíces -10 y 11  ⇒  n ≤ -11 o n ≥ 12' },
+      { label: 'Producto por el siguiente < 182', math: 'n² + n - 182 < 0  ⇒  raíces -14 y 13  ⇒  -13 ≤ n ≤ 12' },
       { label: 'Intersección de enteros', math: 'n ∈ {-13, -12, -11, 12}' },
     ],
   },
